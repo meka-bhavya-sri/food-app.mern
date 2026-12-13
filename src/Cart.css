@@ -1,0 +1,156 @@
+
+.cart-page {
+  min-height: 100vh;
+  padding: 45px 6%;
+  background: #faf8f5;
+  font-family: 'Poppins', sans-serif;
+  color: #292323;
+}
+
+.cart-header {
+  margin-bottom: 35px;
+}
+
+.cart-header h1 {
+  font-size: 34px;
+  color: #292323;
+}
+
+.cart-header p {
+  color: #888;
+  margin-top: 8px;
+}
+
+.empty-cart {
+  background: white;
+  padding: 60px 20px;
+  text-align: center;
+  border-radius: 18px;
+}
+
+.empty-cart h2 {
+  margin-bottom: 10px;
+}
+
+.empty-cart p {
+  color: #888;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: white;
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px #00000008;
+}
+
+.cart-item img {
+  width: 105px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-info h3 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.cart-item-info p {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 5px;
+}
+
+.cart-item-info strong {
+  color: #e87542;
+}
+
+.cart-quantity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-quantity button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 7px;
+  background: #f47742;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.cart-quantity span {
+  font-weight: 600;
+}
+
+.cart-remove {
+  border: none;
+  background: #fff0eb;
+  color: #e74c3c;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cart-total {
+  max-width: 400px;
+  margin: 30px 0 0 auto;
+  padding: 25px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px #00000008;
+}
+
+.cart-total h2 {
+  margin-bottom: 20px;
+}
+
+.cart-total div {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+}
+
+.cart-total strong {
+  color: #e87542;
+}
+
+@media (max-width: 600px) {
+  .cart-item {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .cart-item img {
+    width: 80px;
+    height: 75px;
+  }
+
+  .cart-item-info {
+    min-width: 150px;
+  }
+
+  .cart-remove {
+    margin-left: auto;
+  }
+
+  .cart-header h1 {
+    font-size: 27px;
+  }
+}

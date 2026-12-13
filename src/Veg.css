@@ -1,0 +1,280 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.veg-page {
+  min-height: 100vh;
+  padding: 40px 6%;
+  background: #f7f9f5;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Header */
+
+.veg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.veg-tag {
+  color: #24964b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.veg-header h1 {
+  color: #183d2a;
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.veg-header p {
+  color: #777;
+  font-size: 15px;
+}
+
+/* Cart */
+
+.cart-count {
+  background: white;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px #00000010;
+}
+
+.cart-count span {
+  background: #24964b;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 50%;
+  margin-left: 8px;
+}
+
+/* Search Bar */
+
+.veg-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 14px 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  border: 1px solid #e5eee7;
+  box-shadow: 0 4px 15px #00000008;
+  max-width: 550px;
+  transition: 0.3s ease;
+}
+
+.veg-search:focus-within {
+  border-color: #24964b;
+  box-shadow: 0 4px 18px #24964b18;
+}
+
+.veg-search span {
+  font-size: 18px;
+}
+
+.veg-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #263b2c;
+  background: transparent;
+}
+
+.veg-search input::placeholder {
+  color: #999;
+}
+
+.veg-clear-search {
+  border: none;
+  background: #edf5ef;
+  color: #24964b;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* Food Grid */
+
+.veg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.food-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #0000000c;
+  transition: 0.3s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px #00000018;
+}
+
+/* Food Images */
+
+.food-image {
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+}
+
+.food-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s;
+}
+
+.food-card:hover .food-image img {
+  transform: scale(1.08);
+}
+
+.food-category {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #ffffffed;
+  color: #24964b;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Food Information */
+
+.food-info {
+  padding: 18px;
+}
+
+/* Food Name and Rating */
+
+.food-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.food-title h3 {
+  font-size: 15px;
+  color: #263b2c;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.rating {
+  flex-shrink: 0;
+  background: #fff5e6;
+  color: #a66b00;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.food-info p {
+  color: #888;
+  font-size: 12px;
+  margin: 12px 0 18px;
+}
+
+/* Price and Add Button */
+
+.food-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.food-bottom h3 {
+  color: #24964b;
+  font-size: 21px;
+}
+
+.food-bottom button {
+  background: #24964b;
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.food-bottom button:hover {
+  background: #176c35;
+  transform: scale(1.05);
+}
+
+/* No Search Results */
+
+.veg-no-results {
+  text-align: center;
+  padding: 50px 20px;
+  color: #183d2a;
+}
+
+.veg-no-results h3 {
+  font-size: 20px;
+}
+
+.veg-no-results p {
+  color: #888;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1000px) {
+  .veg-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .veg-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .veg-header h1 {
+    font-size: 27px;
+  }
+
+  .veg-search {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 450px) {
+  .veg-grid {
+    grid-template-columns: 1fr;
+  }
+}

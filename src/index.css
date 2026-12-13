@@ -1,0 +1,292 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.home {
+  font-family: 'Poppins', sans-serif;
+  background: #fff;
+  color: #242424;
+}
+
+/* Hero Section */
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  padding: 65px 7%;
+  background: #fff8f3;
+  min-height: 520px;
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: #ffe5d8;
+  color: #ed622f;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 5vw, 65px);
+  line-height: 1.2;
+  margin: 22px 0;
+  color: #262626;
+  font-weight: 800;
+}
+
+.hero h1 span {
+  color: #ff6b35;
+}
+
+.hero-content > p {
+  color: #777;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 480px;
+}
+
+.hero-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 25px;
+  font-size: 12px;
+  color: #555;
+}
+
+.hero-image {
+  flex: 1;
+  position: relative;
+  max-width: 490px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 370px;
+  object-fit: cover;
+  border-radius: 25px;
+  box-shadow: 0 15px 35px #00000020;
+}
+
+.floating-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: absolute;
+  bottom: 20px;
+  left: -30px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px #00000015;
+}
+
+.floating-card > span {
+  font-size: 30px;
+}
+
+.floating-card h4 {
+  font-size: 13px;
+}
+
+.floating-card p {
+  font-size: 11px;
+  color: #888;
+}
+
+/* Common Section */
+
+.section {
+  padding: 65px 7%;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.small-title {
+  font-size: 11px;
+  color: #ff6b35;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: 28px;
+  margin-top: 7px;
+}
+
+/* Food Categories */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 18px;
+}
+
+.category-card {
+  text-align: center;
+  background: #fff8f3;
+  border-radius: 15px;
+  padding: 22px 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.category-card:hover {
+  background: #ffeadf;
+  transform: translateY(-6px);
+}
+
+.category-icon {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.category-card h3 {
+  font-size: 13px;
+}
+
+/* Special Offers */
+
+.offer-section {
+  margin: 10px 7%;
+  padding: 40px 50px;
+  background: linear-gradient(110deg, #ff713d, #ff9a55);
+  border-radius: 20px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.offer-section span {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.offer-section h2 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.offer-section p {
+  font-size: 13px;
+}
+
+.offer-section button {
+  background: white;
+  color: #ff6b35;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.offer-section button:hover {
+  background: #fff0e9;
+  transform: translateY(-3px);
+}
+
+.offer-emoji {
+  font-size: 75px;
+}
+
+/* Footer */
+
+.footer {
+  background: #252525;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.footer h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.footer p {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 10px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1000px) {
+  .category-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 750px) {
+  .hero {
+    flex-direction: column;
+    padding: 45px 6%;
+  }
+
+  .hero-image {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .offer-section {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 500px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section-heading h2 {
+    font-size: 22px;
+  }
+
+  .offer-section {
+    margin: 10px 4%;
+  }
+
+  .offer-section h2 {
+    font-size: 23px;
+  }
+
+  .offer-emoji {
+    font-size: 40px;
+  }
+
+  .hero-image img {
+    height: 250px;
+  }
+
+  .floating-card {
+    left: 5px;
+  }
+}

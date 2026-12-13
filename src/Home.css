@@ -1,0 +1,733 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+.home {
+  font-family: 'Poppins', sans-serif;
+  background: #fffaf6;
+  color: #292321;
+  overflow: hidden;
+}
+
+.home * {
+  box-sizing: border-box;
+}
+
+/* ================================
+   HERO SECTION
+================================ */
+
+.hero {
+  background: #211d1b;
+  color: white;
+  padding: 75px 7%;
+  min-height: 590px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.hero-content {
+  max-width: 570px;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: #3b2b25;
+  color: #ff9b70;
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.hero h1 {
+  color: white;
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 1.15;
+  margin: 25px 0;
+  font-weight: 800;
+}
+
+.hero h1 span {
+  color: #ff824d;
+}
+
+.hero-content > p {
+  color: #d0c5bf;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 490px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 32px;
+}
+
+.hero-order-btn,
+.hero-book-btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 15px 23px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-order-btn {
+  background: #f47742;
+  color: white;
+  border: 1px solid #f47742;
+}
+
+.hero-book-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid #f47742;
+}
+
+.hero-order-btn:hover {
+  background: #dc5e2b;
+  transform: translateY(-3px);
+}
+
+.hero-book-btn:hover {
+  background: #f47742;
+  transform: translateY(-3px);
+}
+
+/* HERO IMAGE */
+
+.hero-image {
+  position: relative;
+  width: 100%;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+}
+
+.floating-card {
+  position: absolute;
+  bottom: 20px;
+  left: -25px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: white;
+  color: #252525;
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.floating-card > span {
+  font-size: 30px;
+}
+
+.floating-card h4 {
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+.floating-card p {
+  font-size: 11px;
+  color: #888;
+}
+
+/* ================================
+   SOCIAL ICONS
+================================ */
+
+.home .social-area,
+.home .social-icons {
+  display: none !important;
+}
+
+/* ================================
+   RESTAURANT FEATURES
+================================ */
+
+.restaurant-features {
+  padding: 35px 7%;
+  background: white;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  border-bottom: 1px solid #f1e8e1;
+}
+
+.feature-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 15px;
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+}
+
+.feature-card > span {
+  width: 55px;
+  height: 55px;
+  background: #fff0e8;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.feature-card h3 {
+  font-size: 15px;
+  color: #33241e;
+  margin-bottom: 5px;
+}
+
+.feature-card p {
+  color: #999;
+  font-size: 11px;
+}
+
+/* ================================
+   SECTION HEADINGS
+================================ */
+
+.chef-section,
+.home-menu-section {
+  padding: 65px 7%;
+}
+
+.chef-section {
+  background: #fffaf6;
+}
+
+.home-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.home-section-heading > div > span,
+.menu-intro > span {
+  color: #f47742;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.home-section-heading h2,
+.menu-intro h2 {
+  color: #2b211d;
+  font-size: clamp(25px, 3vw, 36px);
+  margin-top: 8px;
+  font-weight: 800;
+}
+
+.home-section-heading p,
+.menu-intro p {
+  color: #888;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.home-item-count {
+  color: #f47742;
+  background: #fff0e8;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ================================
+   FOOD CARDS
+================================ */
+
+.home-food-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 23px;
+}
+
+.home-food-card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #f0e8e2;
+  transition: 0.3s;
+  box-shadow: 0 5px 18px rgba(55, 36, 25, 0.04);
+}
+
+.home-food-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(55, 36, 25, 0.12);
+}
+
+.home-food-image {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: #eee2d8;
+}
+
+.home-food-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s;
+  display: block;
+}
+
+.home-food-card:hover .home-food-image img {
+  transform: scale(1.07);
+}
+
+.home-food-image > span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #fff;
+  color: #e66b37;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.home-food-info {
+  padding: 17px;
+}
+
+.home-food-info h3 {
+  font-size: 15px;
+  color: #30241f;
+  margin-bottom: 8px;
+}
+
+.home-food-info > p {
+  color: #999;
+  font-size: 11px;
+  line-height: 1.6;
+  min-height: 35px;
+}
+
+.home-food-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.home-food-bottom strong {
+  font-size: 19px;
+  color: #e66b37;
+}
+
+.home-food-bottom button {
+  background: #fff0e8;
+  color: #e66b37;
+  border: 1px solid #f47742;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.home-food-bottom button:hover {
+  background: #f47742;
+  color: white;
+}
+
+/* ================================
+   CHEF'S FAVOURITES
+================================ */
+
+.chef-section {
+  padding: 65px 7%;
+  background: #fffaf5;
+}
+
+.chef-section .home-section-heading {
+  margin-bottom: 30px;
+}
+
+.chef-section .home-section-heading h2 {
+  color: #211d1b;
+  font-size: 34px;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.chef-section .home-section-heading p {
+  color: #82766f;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.chef-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.chef-grid .home-food-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 7px 25px rgba(55, 36, 25, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chef-grid .home-food-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(45, 30, 20, 0.13);
+}
+
+.chef-grid .home-food-image {
+  height: 210px;
+  overflow: hidden;
+}
+
+.chef-grid .home-food-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.chef-grid .home-food-card:hover .home-food-image img {
+  transform: scale(1.06);
+}
+
+.chef-grid .home-food-info {
+  padding: 18px;
+}
+
+.chef-grid .home-food-info h3 {
+  color: #29211d;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.chef-grid .home-food-info p {
+  color: #82766f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Hide price and Add button in Chef's Favourites */
+.chef-grid .home-food-bottom {
+  display: none;
+}
+
+/* ================================
+   FULL MENU BANNER
+================================ */
+
+.full-menu-banner {
+  margin: 40px 7% 70px;
+  padding: 45px;
+  background: linear-gradient(120deg, #33231d, #6a3828);
+  color: white;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.full-menu-banner span {
+  color: #ffab83;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.full-menu-banner h2 {
+  font-size: clamp(23px, 3vw, 34px);
+  margin: 10px 0;
+}
+
+.full-menu-banner p {
+  color: #e0cfc5;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Link styled as a button */
+.full-menu-banner .full-menu-button {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 15px 25px;
+  background: #f47742;
+  color: white;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  transition: 0.3s ease;
+}
+
+.full-menu-banner .full-menu-button:hover {
+  background: #d95e2e;
+  transform: translateY(-3px);
+}
+
+/* Support a button if used in JSX */
+.full-menu-banner button {
+  background: #f47742;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 15px 23px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.full-menu-banner button:hover {
+  background: #dc5e2b;
+  transform: translateY(-3px);
+}
+
+/* ================================
+   COMPLETE MENU - LEGACY STYLES
+================================ */
+
+.full-menu {
+  scroll-margin-top: 25px;
+}
+
+.menu-intro {
+  text-align: center;
+  padding: 35px 7% 10px;
+}
+
+.home-menu-section {
+  padding-top: 50px;
+  padding-bottom: 35px;
+}
+
+.home-menu-section:nth-of-type(even) {
+  background: white;
+}
+
+.menu-navigation {
+  padding: 0 7% 25px;
+  text-align: right;
+}
+
+.menu-navigation a {
+  color: #e66b37;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu-navigation a:hover {
+  text-decoration: underline;
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+.footer {
+  background: #211d1b;
+  color: white;
+  padding: 45px 7% 25px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.footer h2 {
+  color: #ff824d;
+  font-size: 30px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.footer p {
+  color: #b9aaa2;
+  font-size: 12px;
+  margin: 10px 0;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin: 22px 0;
+}
+
+.footer-links a {
+  color: white;
+  font-size: 12px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #ff824d;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 1000px) {
+  .home-food-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .chef-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero {
+    gap: 30px;
+  }
+
+  .hero-image img {
+    height: 350px;
+  }
+}
+
+@media (max-width: 750px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 45px 6%;
+    gap: 40px;
+  }
+
+  .hero-image img {
+    height: 300px;
+  }
+
+  .floating-card {
+    left: 10px;
+  }
+
+  .restaurant-features {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 25px 6%;
+  }
+
+  .feature-card {
+    justify-content: flex-start;
+  }
+
+  .chef-section,
+  .home-menu-section {
+    padding: 45px 6%;
+  }
+
+  .chef-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .chef-grid .home-food-image {
+    height: 145px;
+  }
+
+  .chef-grid .home-food-info {
+    padding: 12px;
+  }
+
+  .chef-grid .home-food-info h3 {
+    font-size: 14px;
+  }
+
+  .home-food-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .home-food-image {
+    height: 155px;
+  }
+
+  .home-food-info {
+    padding: 12px;
+  }
+
+  .home-food-info h3 {
+    font-size: 13px;
+  }
+
+  .home-food-bottom strong {
+    font-size: 16px;
+  }
+
+  .home-food-bottom button {
+    padding: 8px 11px;
+  }
+
+  .full-menu-banner {
+    margin: 30px 5% 50px;
+    padding: 28px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .full-menu-banner h2 {
+    font-size: 24px;
+  }
+
+  .home-section-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .home-item-count {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .home-food-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chef-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-food-image {
+    height: 210px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons a {
+    text-align: center;
+  }
+}
