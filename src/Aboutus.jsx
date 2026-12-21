@@ -1,222 +1,346 @@
+import React from "react";
+import "./AboutUs.css";
 
-import React from 'react';
-import './Aboutus.css';
+function AboutUs() {
 
-function Aboutus() {
+  const goTo = (path) => {
+    window.location.href = path;
+  };
 
   const features = [
     {
-      icon: '🥗',
-      title: 'Fresh Ingredients',
-      desc: 'We use fresh and quality ingredients to prepare delicious meals every day.'
+      icon: "🥬",
+      title: "Fresh Vegetables",
+      description: "Farm-fresh vegetables selected for your everyday cooking."
     },
     {
-      icon: '🚀',
-      title: 'Fast Delivery',
-      desc: 'Our delivery service ensures your favourite food reaches you on time.'
+      icon: "🍗",
+      title: "Quality Non-Veg",
+      description: "Quality chicken, meat, fish and seafood products."
     },
     {
-      icon: '👨‍🍳',
-      title: 'Expert Chefs',
-      desc: 'Our talented chefs prepare every dish with passion, care and creativity.'
+      icon: "🚚",
+      title: "Home Delivery",
+      description: "Convenient shopping delivered right to your doorstep."
     },
     {
-      icon: '❤️',
-      title: 'Made With Love',
-      desc: 'Every meal is prepared with love to give you a memorable food experience.'
-    },
-    {
-      icon: '💰',
-      title: 'Affordable Prices',
-      desc: 'Enjoy delicious restaurant-quality food at reasonable prices.'
-    },
-    {
-      icon: '⭐',
-      title: 'Best Quality',
-      desc: 'We focus on taste, hygiene and customer satisfaction in every order.'
+      icon: "💚",
+      title: "Customer First",
+      description: "Your satisfaction and trust are our priority."
     }
   ];
 
-  const stats = [
-    { number: '1K+', label: 'Happy Customers' },
-    { number: '4K+', label: 'Dishes Served' },
-    { number: '17', label: 'Branches' },
-    { number: '4.9 ⭐', label: 'Customer Rating' }
+  const products = [
+    {
+      title: "Fresh Vegetables",
+      description: "Discover fresh vegetables and leafy greens.",
+      image: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=700&auto=format&fit=crop",
+      path: "/veg"
+    },
+    {
+      title: "Fresh Non-Veg",
+      description: "Explore quality chicken, meat, fish and seafood.",
+      image: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=700&auto=format&fit=crop",
+      path: "/nonveg"
+    }
   ];
 
   return (
     <div className="about-page">
 
-      {/* Hero Section */}
+      {/* NAVBAR */}
+
+      <nav className="about-navbar">
+
+        <a href="/" className="about-logo">
+          TagoreVeera's <span>Fresh Mart</span>
+          <small>FRESHNESS YOU CAN TRUST</small>
+        </a>
+
+        <div className="about-nav-links">
+          <a href="/">Home</a>
+          <a href="/veg">Vegetables</a>
+          <a href="/nonveg">Non-Veg</a>
+          <a href="/about">About Us</a>
+        </div>
+
+        <button onClick={() => goTo("/veg")}>
+          Shop Now
+        </button>
+
+      </nav>
+
+      {/* HERO SECTION */}
+
       <section className="about-hero">
+
+        <div className="about-hero-overlay"></div>
+
         <div className="about-hero-content">
-          <span className="about-tag">WELCOME TO FOODIE</span>
+
+          <span>WELCOME TO TAGOREVEERA'S FRESH MART</span>
 
           <h1>
-            Good Food Brings <br />
-            <span>People Together!</span>
+            Fresh Food.
+            <br />
+            Healthy Living.
           </h1>
 
           <p>
-            At Foodie, we believe that great food creates
-            great memories. Our mission is to bring delicious,
-            fresh and quality food directly to your doorstep.
+            Bringing freshness and quality closer to your home.
+            Discover a better way to shop for your everyday essentials.
           </p>
 
-          <a href="#our-story" className="about-btn">
-            Discover Our Story ↓
-          </a>
+          <button onClick={() => goTo("/veg")}>
+            Explore Our Store →
+          </button>
+
         </div>
 
-        <div className="about-hero-image">
-          <img
-            src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
-            alt="Delicious food"
-          />
-
-          <div className="about-floating">
-            <span>❤️</span>
-            <div>
-              <h4>Made With Love</h4>
-              <p>Freshness in every bite</p>
-            </div>
-          </div>
-        </div>
       </section>
 
-      {/* Our Story */}
-      <section className="about-story" id="our-story">
+      {/* ABOUT INTRODUCTION */}
 
-        <div className="story-image">
+      <section className="about-intro">
+
+        <div className="about-intro-image">
           <img
-            src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800"
-            alt="Food preparation"
+            src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&auto=format&fit=crop"
+            alt="Fresh vegetables in a grocery market"
           />
         </div>
 
-        <div className="story-content">
-          <span className="about-subtitle">OUR STORY</span>
+        <div className="about-intro-content">
+
+          <span>WHO WE ARE</span>
+
+          <h2>Your Everyday Partner for Freshness</h2>
+
+          <p>
+            Welcome to TagoreVeera's Fresh Mart, your destination for fresh
+            vegetables and quality non-vegetarian products.
+          </p>
+
+          <p>
+            We believe that good food makes a better life.
+            That's why we aim to make everyday grocery shopping
+            simple, convenient and enjoyable.
+          </p>
+
+          <p>
+            From fresh vegetables to quality meat and seafood,
+            TagoreVeera's Fresh Mart brings your everyday shopping needs together
+            in one convenient place.
+          </p>
+
+          <button onClick={() => goTo("/veg")}>
+            Start Shopping →
+          </button>
+
+        </div>
+
+      </section>
+
+      {/* MISSION AND VISION */}
+
+      <section className="about-mission">
+
+        <div className="about-mission-card">
+
+          <div className="about-mission-icon">🎯</div>
+
+          <h2>Our Mission</h2>
+
+          <p>
+            To make fresh and quality grocery shopping
+            accessible, convenient and enjoyable for every family.
+          </p>
+
+        </div>
+
+        <div className="about-mission-card">
+
+          <div className="about-mission-icon">🌱</div>
+
+          <h2>Our Vision</h2>
+
+          <p>
+            To become a trusted everyday shopping destination
+            where customers can find freshness and quality.
+          </p>
+
+        </div>
+
+      </section>
+
+      {/* WHY CHOOSE US */}
+
+      <section className="about-features">
+
+        <div className="about-heading">
+
+          <span>WHY TAGOREVEERA'S FRESH MART</span>
+
+          <h2>Why Choose Us?</h2>
+
+          <p>
+            Making your grocery shopping experience better every day.
+          </p>
+
+        </div>
+
+        <div className="about-feature-grid">
+
+          {features.map((item, index) => (
+
+            <div className="about-feature-card" key={index}>
+
+              <div className="about-feature-icon">
+                {item.icon}
+              </div>
+
+              <h3>{item.title}</h3>
+
+              <p>{item.description}</p>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* OUR PRODUCTS */}
+
+      <section className="about-services">
+
+        <div className="about-heading">
+
+          <span>WHAT WE OFFER</span>
+
+          <h2>Explore Our Products</h2>
+
+          <p>
+            Everything you need for your everyday kitchen.
+          </p>
+
+        </div>
+
+        <div className="about-service-grid">
+
+          {products.map((item, index) => (
+
+            <div className="about-service-card" key={index}>
+
+              <div className="about-service-image">
+                <img src={item.image} alt={item.title} />
+              </div>
+
+              <div className="about-service-content">
+
+                <h3>{item.title}</h3>
+
+                <p>{item.description}</p>
+
+                <button onClick={() => goTo(item.path)}>
+                  Explore Now →
+                </button>
+
+              </div>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* QUALITY SECTION */}
+
+      <section className="about-quality">
+
+        <div className="about-quality-content">
+
+          <span>OUR PROMISE</span>
 
           <h2>
-            We Make Delicious Food
-            <span> Easy For Everyone</span>
+            Freshness You Can Trust.
+            Quality You Deserve.
           </h2>
 
           <p>
-            Foodie started with a simple idea: everyone deserves
-            access to delicious and quality food without any hassle.
+            We are committed to bringing you a convenient
+            shopping experience with products selected
+            for your everyday needs.
           </p>
 
-          <p>
-            We created a platform where food lovers can explore
-            different cuisines, discover their favourite dishes
-            and order food from the comfort of their homes.
-          </p>
+          <button onClick={() => goTo("/veg")}>
+            Shop With TagoreVeera's Fresh Mart →
+          </button>
 
-          <p>
-            From traditional Indian dishes to modern fast food,
-            we bring a variety of flavours together in one place.
-          </p>
-
-          <div className="story-points">
-            <span>✔ Fresh and Quality Food</span>
-            <span>✔ Easy Online Ordering</span>
-            <span>✔ Customer Satisfaction</span>
-          </div>
         </div>
 
       </section>
 
-      {/* Statistics */}
-      <section className="about-stats">
-        {stats.map((stat, index) => (
-          <div className="stat-card" key={index}>
-            <h2>{stat.number}</h2>
-            <p>{stat.label}</p>
-          </div>
-        ))}
-      </section>
+      {/* CONTACT CTA */}
 
-      {/* Mission and Vision */}
-      <section className="mission-section">
-        <div className="mission-card">
-          <div className="mission-icon">🎯</div>
-          <h2>Our Mission</h2>
-          <p>
-            To make food ordering simple, convenient and enjoyable
-            by providing delicious meals, quality service and a
-            smooth experience for every customer.
-          </p>
-        </div>
+      <section className="about-contact">
 
-        <div className="mission-card vision-card">
-          <div className="mission-icon">🌟</div>
-          <h2>Our Vision</h2>
-          <p>
-            To become a trusted food delivery platform that brings
-            people closer through great food, variety, innovation
-            and outstanding customer experiences.
-          </p>
-        </div>
-      </section>
+        <h2>Thank You for Choosing TagoreVeera's Fresh Mart!</h2>
 
-      {/* Why Choose Us */}
-      <section className="why-section">
+        <p>
+          Your everyday freshness starts here.
+          Explore our store and make shopping simple.
+        </p>
 
-        <div className="why-heading">
-          <span className="about-subtitle">WHY FOODIE?</span>
-          <h2>Why Choose Us?</h2>
-          <p>
-            We are committed to making every food experience
-            special, convenient and memorable.
-          </p>
-        </div>
-
-        <div className="features-grid">
-          {features.map((feature, index) => (
-            <div className="feature-card" key={index}>
-              <div className="feature-icon">
-                {feature.icon}
-              </div>
-
-              <h3>{feature.title}</h3>
-              <p>{feature.desc}</p>
-            </div>
-          ))}
-        </div>
+        <button onClick={() => goTo("/")}>
+          Back to Home →
+        </button>
 
       </section>
 
-      {/* Food Experience */}
-      <section className="about-banner">
-        <div>
-          <span>YOUR HAPPINESS, OUR PRIORITY</span>
-          <h2>Good Food. Great Mood. ❤️</h2>
-        </div>
+      {/* FOOTER */}
 
-        <div className="banner-food">
-          🍕 🍔 🍜 🍰
-        </div>
-      </section>
-
-      {/* Footer */}
       <footer className="about-footer">
-        <h2>Food<span>ie.</span></h2>
-        <p>Bringing happiness to your plate, one meal at a time.</p>
 
-        <div className="footer-social">
-          <span>Instagram</span>
-          <span>Facebook</span>
-          <span>Twitter</span>
+        <div className="about-footer-main">
+
+          <div>
+            <h2>TagoreVeera's <span>Fresh Mart</span></h2>
+
+            <p>
+              Fresh vegetables and quality non-veg products
+              for your everyday needs.
+            </p>
+          </div>
+
+          <div>
+            <h3>Quick Links</h3>
+            <a href="/">Home</a>
+            <a href="/veg">Vegetables</a>
+            <a href="/nonveg">Non-Veg</a>
+            <a href="/about">About Us</a>
+          </div>
+
+          <div>
+            <h3>Our Products</h3>
+            <p>Fresh Vegetables</p>
+            <p>Fresh Chicken</p>
+            <p>Fish & Seafood</p>
+          </div>
+
         </div>
 
-        <div className="footer-line"></div>
+        <div className="about-footer-bottom">
+          ©️ 2026 TagoreVeera's Fresh Mart. All Rights Reserved.
+        </div>
 
-        <p>© 2026 Foodie. All Rights Reserved.</p>
       </footer>
 
     </div>
   );
 }
 
-export default Aboutus;
+export default AboutUs;

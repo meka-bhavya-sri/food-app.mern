@@ -1,280 +1,208 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-.veg-page {
+.veg-container {
+  width: 100%;
   min-height: 100vh;
   padding: 40px 6%;
-  background: #f7f9f5;
-  font-family: 'Poppins', sans-serif;
+  background: #fafafa;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Header */
+/* ================= HEADING ================= */
 
-.veg-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-bottom: 30px;
-}
-
-.veg-tag {
-  color: #24964b;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
-}
-
-.veg-header h1 {
-  color: #183d2a;
+.veg-title {
+  text-align: center;
   font-size: 36px;
-  margin: 10px 0;
+  font-weight: 800;
+  color: #252525;
+  margin-bottom: 12px;
 }
 
-.veg-header p {
+.veg-subtitle {
+  text-align: center;
+  font-size: 16px;
   color: #777;
-  font-size: 15px;
+  margin-bottom: 40px;
 }
 
-/* Cart */
-
-.cart-count {
-  background: white;
-  padding: 13px 22px;
-  border-radius: 30px;
-  font-weight: 600;
-  box-shadow: 0 4px 15px #00000010;
-}
-
-.cart-count span {
-  background: #24964b;
-  color: white;
-  padding: 5px 10px;
-  border-radius: 50%;
-  margin-left: 8px;
-}
-
-/* Search Bar */
-
-.veg-search {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: white;
-  padding: 14px 20px;
-  border-radius: 12px;
-  margin-bottom: 30px;
-  border: 1px solid #e5eee7;
-  box-shadow: 0 4px 15px #00000008;
-  max-width: 550px;
-  transition: 0.3s ease;
-}
-
-.veg-search:focus-within {
-  border-color: #24964b;
-  box-shadow: 0 4px 18px #24964b18;
-}
-
-.veg-search span {
-  font-size: 18px;
-}
-
-.veg-search input {
-  width: 100%;
-  border: none;
-  outline: none;
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
-  color: #263b2c;
-  background: transparent;
-}
-
-.veg-search input::placeholder {
-  color: #999;
-}
-
-.veg-clear-search {
-  border: none;
-  background: #edf5ef;
-  color: #24964b;
-  width: 25px;
-  height: 25px;
-  border-radius: 50%;
-  cursor: pointer;
-  font-size: 12px;
-  flex-shrink: 0;
-}
-
-/* Food Grid */
+/* ================= PRODUCT GRID ================= */
 
 .veg-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 25px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
 }
 
-.food-card {
+/* ================= PRODUCT CARD ================= */
+
+.veg-card {
   background: white;
-  border-radius: 18px;
+  border-radius: 15px;
   overflow: hidden;
-  box-shadow: 0 5px 20px #0000000c;
-  transition: 0.3s ease;
+  border: 1px solid #eee;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
 }
 
-.food-card:hover {
+.veg-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 30px #00000018;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
 }
 
-/* Food Images */
+/* ================= IMAGE ================= */
 
-.food-image {
-  height: 190px;
+.veg-image {
+  width: 100%;
+  height: 210px;
   position: relative;
   overflow: hidden;
+  background: #f3f3f3;
 }
 
-.food-image img {
+.veg-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: 0.4s;
+  transition: transform 0.4s ease;
 }
 
-.food-card:hover .food-image img {
+.veg-card:hover .veg-image img {
   transform: scale(1.08);
 }
 
-.food-category {
+/* Fresh Badge */
+
+.fresh-badge {
   position: absolute;
   top: 12px;
   left: 12px;
-  background: #ffffffed;
-  color: #24964b;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 600;
+  background: #188b45;
+  color: white;
+  padding: 6px 13px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
 }
 
-/* Food Information */
+/* ================= PRODUCT DETAILS ================= */
 
-.food-info {
+.veg-details {
   padding: 18px;
 }
 
-/* Food Name and Rating */
-
-.food-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+.veg-details h3 {
+  font-size: 19px;
+  color: #292929;
+  margin-bottom: 10px;
 }
 
-.food-title h3 {
-  font-size: 15px;
-  color: #263b2c;
-  font-weight: 600;
-  min-width: 0;
-}
-
-.rating {
-  flex-shrink: 0;
-  background: #fff5e6;
-  color: #a66b00;
-  padding: 5px 9px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.food-info p {
+.veg-details > p {
+  font-size: 13px;
   color: #888;
-  font-size: 12px;
-  margin: 12px 0 18px;
+  margin-bottom: 18px;
+  min-height: 16px;
 }
 
-/* Price and Add Button */
+/* ================= PRICE & BUTTON ================= */
 
-.food-bottom {
+.veg-footer {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
 }
 
-.food-bottom h3 {
-  color: #24964b;
+.veg-footer h3 {
   font-size: 21px;
+  color: #222;
+  margin: 0;
+  font-weight: 700;
 }
 
-.food-bottom button {
-  background: #24964b;
-  color: white;
-  border: none;
-  padding: 9px 18px;
-  border-radius: 9px;
-  font-weight: 600;
+.veg-footer button {
+  background: white;
+  color: #188b45;
+  border: 1px solid #188b45;
+  padding: 9px 17px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: bold;
   cursor: pointer;
-  transition: 0.3s;
+  transition: all 0.3s ease;
 }
 
-.food-bottom button:hover {
-  background: #176c35;
-  transform: scale(1.05);
+.veg-footer button:hover {
+  background: #188b45;
+  color: white;
+  box-shadow: 0 4px 12px rgba(24, 139, 69, 0.2);
 }
 
-/* No Search Results */
-
-.veg-no-results {
-  text-align: center;
-  padding: 50px 20px;
-  color: #183d2a;
-}
-
-.veg-no-results h3 {
-  font-size: 20px;
-}
-
-.veg-no-results p {
-  color: #888;
-  margin-top: 8px;
-  font-size: 14px;
-}
-
-/* Responsive Design */
+/* ================= TABLET ================= */
 
 @media (max-width: 1000px) {
   .veg-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .veg-container {
+    padding: 35px 4%;
   }
 }
+
+/* ================= MOBILE ================= */
 
 @media (max-width: 700px) {
   .veg-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
   }
 
-  .veg-header h1 {
-    font-size: 27px;
+  .veg-title {
+    font-size: 29px;
   }
 
-  .veg-search {
-    max-width: 100%;
+  .veg-image {
+    height: 170px;
+  }
+
+  .veg-details {
+    padding: 13px;
+  }
+
+  .veg-details h3 {
+    font-size: 16px;
+  }
+
+  .veg-footer h3 {
+    font-size: 18px;
+  }
+
+  .veg-footer button {
+    padding: 8px 11px;
+    font-size: 12px;
   }
 }
 
-@media (max-width: 450px) {
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 380px) {
   .veg-grid {
     grid-template-columns: 1fr;
+  }
+
+  .veg-image {
+    height: 220px;
+  }
+
+  .veg-title {
+    font-size: 25px;
   }
 }

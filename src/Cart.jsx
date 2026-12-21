@@ -1,106 +1,81 @@
 
-import React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import {
-  removeFromCart,
-  increaseQuantity,
-  decreaseQuantity
-} from './CartSlice';
-import './Cart.css';
+import React from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { clearCart, decrementCart, incrementCart, removeFromCart } from "./CartSlice";
+import "./Cart.css";
+import { ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
+import { QRCode } from "react-qr-code";
 
 function Cart() {
-  const dispatch = useDispatch();
-  const cart = useSelector((state) => state.cart);
 
-  const totalItems = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
-
-  const totalPrice = cart.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0
-  );
+  let cartItems = useSelector((globalState) => globalState.cart || []);
+  let totalAmount = cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
+  let dispatch = useDispatch();
 
   return (
-    <div className="cart-page">
+    <div className="cart-container">
 
-      <div className="cart-header">
-        <h1>My Cart 🛒</h1>
-        <p>{totalItems} items in your cart</p>
-      </div>
+      <h1>🛒 My Cart Details</h1>
+      <ToastContainer position="top-right" autoClose={5000} />
 
-      {cart.length === 0 ? (
-        <div className="empty-cart">
-          <h2>Your cart is empty!</h2>
-          <p>Add your favourite Veg or Non-Veg dishes.</p>
-        </div>
+      <button onClick={() => {
+        dispatch(clearCart());
+        toast.error(`Cart Clear....!`);
+      }}>
+        Clear Cart
+      </button>
+
+      {cartItems.length === 0 ? (
+        <h2>Your Cart is Empty!</h2>
       ) : (
-        <>
-          <div className="cart-items">
 
-            {cart.map((item) => (
-              <div className="cart-item" key={item.id}>
+        cartItems.map((item) => (
 
-                <img src={item.image} alt={item.name} />
+          <div className="cart-item" key={item.id}>
 
-                <div className="cart-item-info">
-                  <h3>{item.name}</h3>
-                  <p>₹{item.price} each</p>
-                  <strong>
-                    ₹{item.price * item.quantity}
-                  </strong>
-                </div>
+            <h3>Product Name: {item.name}</h3>
 
-                <div className="cart-quantity">
-                  <button
-                    onClick={() =>
-                      dispatch(decreaseQuantity(item.name))
-                    }
-                  >
-                    −
-                  </button>
+            <h3>Price: ₹{item.price}</h3>
 
-                  <span>{item.quantity}</span>
+            <h3>Quantity: {item.quantity}</h3>
 
-                  <button
-                    onClick={() =>
-                      dispatch(increaseQuantity(item.name))
-                    }
-                  >
-                    +
-                  </button>
-                </div>
+            <h3>
+              Total Price: ₹{item.price * item.quantity}
+            </h3>
 
-                <button
-                  className="cart-remove"
-                  onClick={() =>
-                    dispatch(removeFromCart(item.name))
-                  }
-                >
-                  Remove
-                </button>
+            <button onClick={() => {
+              dispatch(removeFromCart(item));
+              toast.error(`Product ${item.name} removed from cart successfully!`);
+            }}>
+              Remove
+            </button>
 
-              </div>
-            ))}
+            <button onClick={() => {
+              dispatch(incrementCart(item));
+              toast.error(`Product ${item.name} Increment to cart successfully!`);
+            }}>
+              +
+            </button>
+
+            <button onClick={() => {
+              dispatch(decrementCart(item));
+              toast.error(`Product ${item.name} Decrement from cart successfully!`);
+            }}>
+              -
+            </button>
 
           </div>
 
-          <div className="cart-total">
-            <h2>Order Summary</h2>
+        ))
 
-            <div>
-              <span>Total Items</span>
-              <strong>{totalItems}</strong>
-            </div>
-
-            <div>
-              <span>Total Amount</span>
-              <strong>₹{totalPrice}</strong>
-            </div>
-          </div>
-        </>
       )}
+
+      <h1>The total Amount {totalAmount}</h1>
+
+      <QRCode
+        value={`upi://pay?pa=7995272062-2@ybl&pn=FreshMart&am=${totalAmount.toFixed(2)}&cu=INR`}
+      />
 
     </div>
   );

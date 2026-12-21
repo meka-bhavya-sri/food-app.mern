@@ -1,139 +1,66 @@
+import React from "react";
+import "./Veg.css";
+import { useDispatch } from "react-redux";
+import { addToCart } from "./CartSlice";
 
-import React, { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { Link } from 'react-router-dom';
-import { addToCart } from './CartSlice';
-import './Veg.css';
-
-const foods = [
-  { id: 1, name: 'Veg Biryani', price: 180, rating: 4.8, category: 'Rice', image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=500' },
-  { id: 2, name: 'Paneer Butter Masala', price: 220, rating: 4.9, category: 'Curry', image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500' },
-  { id: 3, name: 'Masala Dosa', price: 90, rating: 4.7, category: 'South Indian', image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=500' },
-  { id: 4, name: 'Veg Fried Rice', price: 150, rating: 4.5, category: 'Rice', image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=500' },
-  { id: 5, name: 'Chole Bhature', price: 130, rating: 4.8, category: 'North Indian', image: 'https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=500' },
-  { id: 6, name: 'Paneer Tikka', price: 190, rating: 4.7, category: 'Starter', image: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=500' },
-  { id: 7, name: 'Idli Sambar', price: 70, rating: 4.6, category: 'South Indian', image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=500' },
-  { id: 8, name: 'Veg Pizza', price: 250, rating: 4.8, category: 'Fast Food', image: 'https://images.unsplash.com/photo-1579751626657-72bc17010498?w=500' },
-  { id: 9, name: 'Veg Burger', price: 120, rating: 4.4, category: 'Fast Food', image: 'https://images.unsplash.com/photo-1520072959219-c595dc870360?w=500' },
-  { id: 10, name: 'Pav Bhaji', price: 110, rating: 4.7, category: 'Street Food', image: 'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=500' },
-  { id: 11, name: 'Dal Makhani', price: 170, rating: 4.8, category: 'Curry', image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500' },
-  { id: 12, name: 'Veg Momos', price: 160, rating: 4.5, category: 'Starter', image: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500' },
-  { id: 13, name: 'Hakka Noodles', price: 140, rating: 4.6, category: 'Chinese', image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=500' },
-  { id: 14, name: 'Aloo Paratha', price: 80, rating: 4.5, category: 'North Indian', image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500' },
-  { id: 15, name: 'Veg Manchurian', price: 130, rating: 4.6, category: 'Chinese', image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=500' },
-  { id: 16, name: 'Mushroom Masala', price: 190, rating: 4.7, category: 'Curry', image: 'https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?w=500' },
-  { id: 17, name: 'Puri Masala', price: 85, rating: 4.5, category: 'Breakfast', image: 'https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=500' },
-  { id: 18, name: 'Veg Sandwich', price: 100, rating: 4.4, category: 'Fast Food', image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500' },
-  { id: 19, name: 'Palak Paneer', price: 270, rating: 4.8, category: 'Curry', image: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=500' },
-  { id: 20, name: 'Gobi Manchurian', price: 140, rating: 4.6, category: 'Starter', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500' }
-];
+import 'react-toastify/dist/ReactToastify.css';
+import { toast, ToastContainer } from "react-toastify";
 
 function Veg() {
-  const dispatch = useDispatch();
-
-  const cart = useSelector((state) => state.cart);
-
-  const [search, setSearch] = useState('');
-
-  const addFood = (food) => {
-    dispatch(addToCart(food));
-  };
-
-  const totalItems = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
-
-  const filteredFoods = foods.filter((food) =>
-    food.name.toLowerCase().includes(search.toLowerCase())
-  );
+  const vegetables = [
+  { id: 1, name: "Tomato", price: 30, image: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500" },
+  { id: 2, name: "Potato", price: 35, image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500" },
+  { id: 3, name: "Onion", price: 40, image: "https://images.unsplash.com/photo-1508747703725-719777637510?w=500" },
+  { id: 4, name: "Carrot", price: 50, image: "https://images.unsplash.com/photo-1445282768818-728615cc910a?w=500" },
+  { id: 5, name: "Broccoli", price: 80, image: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=500" },
+  { id: 6, name: "Cabbage", price: 35, image: "https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=500" },
+  { id: 7, name: "Cauliflower", price: 45, image: "https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?w=500" },
+  { id: 8, name: "Capsicum", price: 60, image: "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=500" },
+  { id: 9, name: "Green Chilli", price: 20, image: "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?w=500" },
+  { id: 10, name: "Cucumber", price: 30, image: "https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=500" },
+  { id: 11, name: "Brinjal", price: 40, image: "https://images.unsplash.com/photo-1654768800469-0c5e92d91e91?w=500" },
+  { id: 12, name: "Spinach", price: 25, image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=500" },
+  { id: 13, name: "Beetroot", price: 35, image: "https://images.unsplash.com/photo-1593113598332-cd288d649433?w=500" },
+  { id: 14, name: "Radish", price: 30, image: "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=500" },
+  { id: 15, name: "Ladies Finger", price: 45, image: "https://images.unsplash.com/photo-1425543103986-22abb7d7e8d2?w=500" },
+  { id: 16, name: "Pumpkin", price: 40, image: "https://images.unsplash.com/photo-1570586437263-ab629fccc818?w=500" },
+  { id: 17, name: "Green Peas", price: 55, image: "https://images.unsplash.com/photo-1587486913049-53fc88980cfc?w=500" },
+  { id: 18, name: "Garlic", price: 70, image: "https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=500" },
+  { id: 19, name: "Ginger", price: 40, image: "https://images.unsplash.com/photo-1615485500704-8e990f9900f3?w=500" },
+  { id: 20, name: "Sweet Corn", price: 50, image: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=500" }
+];
+  let dispatch = useDispatch();
 
   return (
-    <div className="veg-page">
+    <div className="veg-container">
+    
+    <ToastContainer position="top-center" autoClose={5000} />
 
-      {/* Header */}
-      <header className="veg-header">
-        <div>
-          <span className="veg-tag">FRESH & DELICIOUS</span>
-          <h1>Vegetarian Delights 🥗</h1>
-          <p>Explore our delicious collection of vegetarian favourites.</p>
-        </div>
-
-        <Link to="/cart" className="cart-count">
-          🛒 Cart <span>{totalItems}</span>
-        </Link>
-      </header>
-
-      {/* Search Bar */}
-      <div className="veg-search">
-        <span>🔍</span>
-
-        <input
-          type="text"
-          placeholder="Search your favourite veg food..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-
-        {search && (
-          <button
-            className="veg-clear-search"
-            onClick={() => setSearch('')}
-            type="button"
-          >
-            ✕
-          </button>
-        )}
-      </div>
-
-      {/* Food Grid */}
       <div className="veg-grid">
-
-        {filteredFoods.map((food) => (
-          <div className="food-card" key={food.id}>
-
-            <div className="food-image">
-              <img src={food.image} alt={food.name} />
-
-              <span className="food-category">
-                {food.category}
-              </span>
+        {vegetables.map((item) => (
+          <div className="veg-card" key={item.id}>
+            <div className="veg-image">
+              <img src={item.image} alt={item.name} />
+              <span className="fresh-badge">Fresh</span>
             </div>
 
-            <div className="food-info">
+            <div className="veg-details">
+              <h3>{item.name}</h3>
 
-              <div className="food-title">
-                <h3>{food.name}</h3>
+              <p>{item.quantity}</p>
 
-                <span className="rating">
-                  ⭐ {food.rating}
-                </span>
+              <div className="veg-footer">
+                <h3>₹{item.price}</h3>
+
+               <button onClick={() => {dispatch(addToCart(item));
+							      toast.success(`Product ${item.name} added to cart successfully!`);}}>  
+		Add to Cart
+	</button>
               </div>
-
-              <p>Freshly prepared with delicious ingredients.</p>
-
-              <div className="food-bottom">
-                <h3>₹{food.price}</h3>
-
-                <button onClick={() => addFood(food)}>
-                  + Add
-                </button>
-              </div>
-
             </div>
           </div>
         ))}
-
       </div>
-
-      {/* No Search Results */}
-      {filteredFoods.length === 0 && (
-        <div className="veg-no-results">
-          <h3>😕 No food found!</h3>
-          <p>Try searching with another food name.</p>
-        </div>
-      )}
-
     </div>
   );
 }
