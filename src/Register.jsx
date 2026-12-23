@@ -2,24 +2,32 @@ import React from "react";
 import { useForm } from "react-hook-form";
 
 function Register() {
+
+  // Handles form inputs, submission and reset
   const { register, handleSubmit, reset } = useForm();
 
+  // Handles user registration
   let registerLogics = (userdata) => {
-    // get the users from local storage
+
+    // Gets existing users from local storage
     let users = JSON.parse(localStorage.getItem("users")) || [];
 
-    //add the users to exisintg array
+    // Adds the new user to the array
     users.push(userdata);
 
-    //set the data to localstorge.
+    // Saves updated users in local storage
     localStorage.setItem("users", JSON.stringify(users));
+
     alert("Registration successful!");
-    reset();
+    reset(); // Clears the form after registration
   };
 
   return (
     <>
+      {/* Submits the form using registerLogics */}
       <form onSubmit={handleSubmit(registerLogics)}>
+
+        {/* User name input */}
         <input
           type="text"
           placeholder="Enter User name"
@@ -27,6 +35,7 @@ function Register() {
         />
         <br></br>
 
+        {/* Password input */}
         <input
           type="password"
           placeholder="Enter Password"
@@ -34,6 +43,7 @@ function Register() {
         />
         <br></br>
 
+        {/* Email input */}
         <input
           type="email"
           placeholder="Enter Email Address"
@@ -41,6 +51,7 @@ function Register() {
         />
         <br></br>
 
+        {/* Phone number input */}
         <input
           type="number"
           placeholder="Phone Number"

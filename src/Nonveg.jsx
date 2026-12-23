@@ -8,6 +8,7 @@ import { toast, ToastContainer } from "react-toastify";
 
 function NonVeg() {
 
+  // Stores all non-vegetarian products
   const nonVegetables = [
     {
       id: 21,
@@ -131,15 +132,18 @@ function NonVeg() {
     }
   ];
 
+  // Used to send actions to the Redux store
   let dispatch = useDispatch();
 
   return (
     <div className="nonveg-container">
 
+      {/* Displays product notifications */}
       <ToastContainer position="top-center" autoClose={5000} />
 
       <div className="nonveg-grid">
 
+        {/* Displays each product as a card */}
         {nonVegetables.map((item) => (
 
           <div className="nonveg-card" key={item.id}>
@@ -159,6 +163,7 @@ function NonVeg() {
 
                 <h3>₹{item.price}</h3>
 
+                {/* Adds the selected product to the cart */}
                 <button
                   onClick={() => {
                     dispatch(addToCart(item));

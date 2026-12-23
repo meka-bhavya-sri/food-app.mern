@@ -1,12 +1,15 @@
+
 import React from "react";
 import "./AboutUs.css";
 
 function AboutUs() {
 
+  // Function to navigate between website pages
   const goTo = (path) => {
     window.location.href = path;
   };
 
+  // Stores the main features of our Fresh Mart website
   const features = [
     {
       icon: "🥬",
@@ -30,6 +33,7 @@ function AboutUs() {
     }
   ];
 
+  // Stores product details, images and page paths
   const products = [
     {
       title: "Fresh Vegetables",
@@ -45,18 +49,14 @@ function AboutUs() {
     }
   ];
 
+  // Displays all sections of the About Us page
   return (
     <div className="about-page">
 
       {/* NAVBAR */}
-
       <nav className="about-navbar">
 
-        <a href="/" className="about-logo">
-          TagoreVeera's <span>Fresh Mart</span>
-          <small>FRESHNESS YOU CAN TRUST</small>
-        </a>
-
+        {/* Links to the different pages of the website */}
         <div className="about-nav-links">
           <a href="/">Home</a>
           <a href="/veg">Vegetables</a>
@@ -67,15 +67,14 @@ function AboutUs() {
         <button onClick={() => goTo("/veg")}>
           Shop Now
         </button>
-
       </nav>
 
       {/* HERO SECTION */}
-
       <section className="about-hero">
 
         <div className="about-hero-overlay"></div>
 
+        {/* Displays the welcome message and main heading */}
         <div className="about-hero-content">
 
           <span>WELCOME TO TAGOREVEERA'S FRESH MART</span>
@@ -94,13 +93,10 @@ function AboutUs() {
           <button onClick={() => goTo("/veg")}>
             Explore Our Store →
           </button>
-
         </div>
-
       </section>
 
       {/* ABOUT INTRODUCTION */}
-
       <section className="about-intro">
 
         <div className="about-intro-image">
@@ -110,6 +106,7 @@ function AboutUs() {
           />
         </div>
 
+        {/* Provides information about our Fresh Mart store */}
         <div className="about-intro-content">
 
           <span>WHO WE ARE</span>
@@ -136,13 +133,10 @@ function AboutUs() {
           <button onClick={() => goTo("/veg")}>
             Start Shopping →
           </button>
-
         </div>
-
       </section>
 
       {/* MISSION AND VISION */}
-
       <section className="about-mission">
 
         <div className="about-mission-card">
@@ -155,7 +149,6 @@ function AboutUs() {
             To make fresh and quality grocery shopping
             accessible, convenient and enjoyable for every family.
           </p>
-
         </div>
 
         <div className="about-mission-card">
@@ -168,13 +161,10 @@ function AboutUs() {
             To become a trusted everyday shopping destination
             where customers can find freshness and quality.
           </p>
-
         </div>
-
       </section>
 
       {/* WHY CHOOSE US */}
-
       <section className="about-features">
 
         <div className="about-heading">
@@ -186,11 +176,11 @@ function AboutUs() {
           <p>
             Making your grocery shopping experience better every day.
           </p>
-
         </div>
 
         <div className="about-feature-grid">
 
+          {/* map() displays all features from the array */}
           {features.map((item, index) => (
 
             <div className="about-feature-card" key={index}>
@@ -202,17 +192,12 @@ function AboutUs() {
               <h3>{item.title}</h3>
 
               <p>{item.description}</p>
-
             </div>
-
           ))}
-
         </div>
-
       </section>
 
       {/* OUR PRODUCTS */}
-
       <section className="about-services">
 
         <div className="about-heading">
@@ -224,11 +209,11 @@ function AboutUs() {
           <p>
             Everything you need for your everyday kitchen.
           </p>
-
         </div>
 
         <div className="about-service-grid">
 
+          {/* Displays product cards using the products array */}
           {products.map((item, index) => (
 
             <div className="about-service-card" key={index}>
@@ -243,22 +228,17 @@ function AboutUs() {
 
                 <p>{item.description}</p>
 
+                {/* Opens the page assigned to the selected product */}
                 <button onClick={() => goTo(item.path)}>
                   Explore Now →
                 </button>
-
               </div>
-
             </div>
-
           ))}
-
         </div>
-
       </section>
 
       {/* QUALITY SECTION */}
-
       <section className="about-quality">
 
         <div className="about-quality-content">
@@ -279,13 +259,10 @@ function AboutUs() {
           <button onClick={() => goTo("/veg")}>
             Shop With TagoreVeera's Fresh Mart →
           </button>
-
         </div>
-
       </section>
 
       {/* CONTACT CTA */}
-
       <section className="about-contact">
 
         <h2>Thank You for Choosing TagoreVeera's Fresh Mart!</h2>
@@ -298,11 +275,9 @@ function AboutUs() {
         <button onClick={() => goTo("/")}>
           Back to Home →
         </button>
-
       </section>
 
       {/* FOOTER */}
-
       <footer className="about-footer">
 
         <div className="about-footer-main">
@@ -316,6 +291,7 @@ function AboutUs() {
             </p>
           </div>
 
+          {/* Provides quick navigation links */}
           <div>
             <h3>Quick Links</h3>
             <a href="/">Home</a>
@@ -330,13 +306,12 @@ function AboutUs() {
             <p>Fresh Chicken</p>
             <p>Fish & Seafood</p>
           </div>
-
         </div>
 
+        {/* Displays the website copyright information */}
         <div className="about-footer-bottom">
           ©️ 2026 TagoreVeera's Fresh Mart. All Rights Reserved.
         </div>
-
       </footer>
 
     </div>
